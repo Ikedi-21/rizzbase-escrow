@@ -8,7 +8,7 @@ Rizzbase Escrow prevents an AI agent from making an irreversible or privacy-brea
 
 ## Status
 
-Phase 1 record core. This repository contains the product definition, architecture, threat model, draft intent/receipt specification, danger-bench plan, roadmap, decision records, JSON schemas and a Go package for canonical CBOR encoding, SHA-256 hashing, Ed25519 approval/receipt signing and offline bundle verification, with negative tests. It does **not** yet execute database actions or provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
+Phase 2 danger bench. This repository contains the product definition, architecture, threat model, draft intent/receipt specification, roadmap, decision records, JSON schemas, a Go record core (canonical CBOR, SHA-256, Ed25519, offline verification) and a danger bench: deterministic SQL danger scoring, deny-by-default policy and the ten fake-production tasks run through the gate with signed receipts. Current bench results are in-memory model results, not PostgreSQL proof. Escrow does **not** yet execute database actions or provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
 
 ## The problem
 
@@ -115,9 +115,23 @@ go run ./cmd/escrow-verify -bundle bundle.json \
   -receipt-key <base64-ed25519-public-key>
 ```
 
+Run the danger bench (fake data only; model results until the PostgreSQL flow lands):
+
+```bash
+go run ./cmd/danger-bench
+go run ./cmd/danger-bench -format json
+```
+
+Disposable PostgreSQL for real-database bench runs:
+
+```bash
+docker compose -f bench/docker-compose.yml up -d
+ESCROW_TEST_PG_DSN=postgres://escrow:escrow@localhost:55432/fake_production go test ./...
+```
+
 ## Contributing
 
-Contributions are welcome once the foundation is merged, especially around the specification, threat model, danger bench and PostgreSQL simulation. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Security-sensitive changes need tests, a threat-model update and explicit review.
+Contributions are welcome, especially around the specification, threat model, danger bench and PostgreSQL simulation. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Security-sensitive changes need tests, a threat-model update and explicit review.
 
 ## Licence
 

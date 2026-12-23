@@ -30,6 +30,8 @@ Exit gate: a third party can verify sample receipts offline and tampered records
 
 ## Phase 2 — Danger bench harness
 
+Detailed plan: [PHASE_2_PLAN.md](PHASE_2_PLAN.md).
+
 Goal: prove the problem and measure prevention before building a broad product.
 
 - Disposable PostgreSQL seed databases with fake data.
@@ -47,7 +49,7 @@ Goal: one complete protected flow.
 
 - PostgreSQL simulation in a rolled-back transaction.
 - Deterministic danger scoring with reason codes.
-- Cedar policy integration.
+- Policy integration: deterministic Go policy core first; Cedar bindings or Open Policy Agent only if they preserve offline verification and deny-by-default outcomes.
 - Local approval UI.
 - Short-lived scoped authority and executor.
 - Revocation and rollback for supported actions.
