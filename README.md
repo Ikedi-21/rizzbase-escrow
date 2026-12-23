@@ -1,2 +1,102 @@
-# rizzbase-escrow
-Open-source local-first security gate that stops AI agents making irreversible database changes without simulation, approval, scoped authority, signed receipts and rollback.
+# Rizzbase Escrow
+
+**An open-source, local-first security gate between AI agents and databases.**
+
+Rizzbase Escrow prevents an AI agent from making an irreversible or privacy-breaking database change without first declaring its intent, simulating the change, passing policy and danger checks, receiving approval when risk is high, and acting through a short-lived scoped key. Every outcome returns as a signed receipt with a rollback path, sealed in Rizzbase.
+
+> No agent gets broad production power. Every risky action is simulated, judged, approved, executed once, receipted and reversible.
+
+## Status
+
+Early design and foundation stage. This repository currently contains the product definition, architecture, threat model, draft intent/receipt specification, danger-bench plan and roadmap. It does **not** yet provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
+
+## The problem
+
+AI agents now write migrations, run SQL and administer real systems. The common setup gives the agent broad database credentials and hopes it behaves. That creates four failures:
+
+1. **Excessive privilege.** One mistaken or manipulated agent can drop tables, delete without a `WHERE` clause, reset the wrong database, grant public access or export customer records.
+2. **No preflight.** The owner often sees damage after execution. There is no structured intent, simulation, blast-radius estimate or danger score before the irreversible step.
+3. **Approval is not bound to the action.** A human may approve a vague plan, after which the agent can execute something broader or different.
+4. **Weak proof and recovery.** Ordinary logs may be incomplete or mutable, may leak sensitive context to a vendor cloud, and may not prove who approved what or how to reverse it.
+
+Developers are left with a bad choice: slow agents down by manually controlling everything, or trust them with more authority than a careful team would give a new engineer.
+
+## The solution
+
+The agent never receives broad production credentials. Instead:
+
+1. The agent submits a structured **intent record**: goal, evidence, proposed change, target database, expected affected records, blast radius and rollback plan.
+2. Escrow **simulates** the change in a transaction or sealed branch and calculates a danger score.
+3. **Policy** decides whether the action is allowed at all. Deny is the default.
+4. Low-risk actions can proceed automatically. High-risk actions require **human approval of the exact action**.
+5. Escrow issues a **short-lived, single-action scoped key** rather than handing over standing credentials.
+6. Execution produces a **signed receipt**: what was proposed, what simulation showed, who approved it, what changed and how to reverse it.
+7. The owner can **revoke** future authority and **roll back** where the target system permits it.
+
+Intent records, approvals and receipts are sealed in Rizzbase so sensitive production context can stay local and portable instead of being sent to another vendor cloud.
+
+## Why Rizzbase?
+
+Rizzbase Escrow is being built to support and prove Rizzbase’s privacy and security model. It exercises the primitives Rizzbase needs to be trusted:
+
+- scoped, short-lived agent keys;
+- sealed local records and change feeds;
+- exact-action approval;
+- signed, hash-linked receipts;
+- revocation and rollback;
+- offline verification;
+- ciphertext-only sync or export.
+
+The reusable outputs — intent format, receipt format, policy model, verifier and danger bench — should strengthen Rizzbase itself and give developers a public way to test its security claims.
+
+## First users
+
+The first release targets developers and small teams using coding agents against PostgreSQL. AI app builders and agencies shipping client systems are the next audience. Larger platform and regulated teams come only after the open-source core has public proof and review.
+
+## What this is not
+
+- Not another database.
+- Not an agent-memory product.
+- Not generic identity and access management.
+- Not only a backup tool.
+- Not a cloud monitoring service that requires sending production context away.
+- Not a guarantee that approved SQL is correct. It makes authority narrow, visible, receipted and reversible.
+
+## Planned stack
+
+The proposed implementation stack, pending confirmation of Rizzbase’s existing language and stage, is:
+
+- **Rust core and CLI** for the escrow engine, policy checks, scoped keys, receipt verification and rollback.
+- **Cedar** for deny-by-default authorization policy.
+- **Established cryptography only:** XChaCha20-Poly1305, Ed25519, X25519, Argon2id and BLAKE3 or SHA-256 hash chains.
+- **PostgreSQL first** through SQLx, because transactions, savepoints, roles and `EXPLAIN` make simulation and rollback realistic.
+- **TypeScript MCP server** so agents can submit intent through a standard interface.
+- **React and Vite local approval UI** for reviewing exact actions before approval.
+- **Apache-2.0 licence.**
+
+If Rizzbase is already built in another language, matching that codebase may take precedence over this proposal. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Documentation
+
+- [PRODUCT.md](PRODUCT.md) — what we are building, who it serves, MVP scope and non-goals.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — components, trust boundaries, data flow and implementation choices.
+- [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) — assets, adversaries, abuse cases, mitigations and residual risk.
+- [docs/SPEC.md](docs/SPEC.md) — draft intent-record and signed-receipt formats.
+- [docs/DANGER_BENCH.md](docs/DANGER_BENCH.md) — the public proof: ten fake-production tasks and pass criteria.
+- [docs/ROADMAP.md](docs/ROADMAP.md) — build order, validation gates and what is deliberately excluded.
+- [SECURITY.md](SECURITY.md) — how to report vulnerabilities and the project’s security rules.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — branch, pull-request, documentation and testing expectations.
+
+## Proof before platform
+
+The first milestone is not a dashboard or a hosted service. It is a public danger bench with ten fake-production tasks, run with and without Escrow, publishing prevented damage, false blocks, approval time and rollback success.
+
+If Escrow cannot prevent the destructive cases while letting a safe narrow update pass cleanly, that must be fixed before building anything else.
+
+## Contributing
+
+Contributions are welcome once the foundation is merged, especially around the specification, threat model, danger bench and PostgreSQL simulation. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Security-sensitive changes need tests, a threat-model update and explicit review.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).
