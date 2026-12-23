@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Rizzbase local vaults and test data
+*.rizzbase
+*.rizz
+vault/
+test-data/private/
+
+# Node and TypeScript
+node_modules/
+dist/
+build/
+coverage/
+.npm
+.pnpm-store/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Go
+/bin/
+*.test
+coverage.out

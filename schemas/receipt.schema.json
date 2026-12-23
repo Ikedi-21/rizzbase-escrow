@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ikedi-21/rizzbase-escrow/schemas/receipt.schema.json",
+  "title": "receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "encoding",
+    "hash_alg",
+    "sig_alg",
+    "receipt_id",
+    "sequence",
+    "intent_hash",
+    "event",
+    "target",
+    "created_at",
+    "signer_id",
+    "public_key_id"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "encoding": {
+      "const": "cbor-canonical"
+    },
+    "hash_alg": {
+      "const": "sha256"
+    },
+    "sig_alg": {
+      "const": "ed25519"
+    },
+    "receipt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_receipt_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "intent_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "simulation_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "approval_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "event": {
+      "enum": [
+        "approved",
+        "rejected",
+        "executed",
+        "failed",
+        "outcome_unknown",
+        "revoked",
+        "rolled_back"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "database_id",
+        "environment",
+        "adapter"
+      ],
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "effect_summary": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "rollback_state": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "signer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "public_key_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "type": "string",
+      "contentEncoding": "base64"
+    }
+  }
+}

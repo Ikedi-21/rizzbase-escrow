@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ikedi-21/rizzbase-escrow/schemas/policy-decision.schema.json",
+  "title": "policy-decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "encoding",
+    "hash_alg",
+    "decision_id",
+    "intent_hash",
+    "simulation_hash",
+    "policy_hash",
+    "principal",
+    "decision",
+    "engine_version",
+    "evaluated_at"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "encoding": {
+      "const": "cbor-canonical"
+    },
+    "hash_alg": {
+      "const": "sha256"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "simulation_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "principal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "deny",
+        "approval_required"
+      ]
+    },
+    "matched_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engine_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
