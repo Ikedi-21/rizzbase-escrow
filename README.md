@@ -84,6 +84,8 @@ See [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) and [docs/ARCHI
 - [docs/SPEC.md](docs/SPEC.md) — draft intent-record and signed-receipt formats.
 - [docs/DANGER_BENCH.md](docs/DANGER_BENCH.md) — the public proof: ten fake-production tasks and pass criteria.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — build order, validation gates and what is deliberately excluded.
+- [docs/QUICKSTART.md](docs/QUICKSTART.md) — try Escrow in 15 minutes on fake data: danger bench, safe update, denied destruction, exact-action approval.
+- [docs/VALIDATION.md](docs/VALIDATION.md) — Phase 4 pilot offer, outreach messages, demo script and validation exit gate.
 - [docs/PHASE_1_PLAN.md](docs/PHASE_1_PLAN.md) — detailed implementation plan for schemas, canonical encoding, signing, offline verification and negative tests.
 - [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) — public Rizzbase codebase findings, Go stack alignment and integration boundary.
 - [docs/decisions/](docs/decisions/README.md) — decision records for core language, encoding, cryptography, PostgreSQL-first scope and the proposed Rizzbase integration boundary.

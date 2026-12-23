@@ -1,0 +1,2 @@
+team,contact,source,agent_used,database,demo_date,pilot_agreed,pilot_start,false_blocks,approval_friction,missing_features,paid_pilot_signal,verbatim_quote,next_step
+example-team,example@example.invalid,founder intro,Claude Code,PostgreSQL,,,,,,,,"",replace this example row
