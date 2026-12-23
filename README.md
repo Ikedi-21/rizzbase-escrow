@@ -64,17 +64,17 @@ The first release targets developers and small teams using coding agents against
 
 ## Planned stack
 
-The proposed implementation stack, pending confirmation of Rizzbase’s existing language and stage, is:
+Rizzbase already has a Go engine and CLI, TypeScript/Python/Go SDKs and a React/Wails Studio. Escrow should match that codebase:
 
-- **Rust core and CLI** for the escrow engine, policy checks, scoped keys, receipt verification and rollback.
-- **Cedar** for deny-by-default authorization policy.
-- **Established cryptography only:** XChaCha20-Poly1305, Ed25519, X25519, Argon2id and BLAKE3 or SHA-256 hash chains.
-- **PostgreSQL first** through SQLx, because transactions, savepoints, roles and `EXPLAIN` make simulation and rollback realistic.
+- **Go core and CLI** for the escrow engine, policy checks, scoped keys, receipt verification and rollback.
+- **Deny-by-default policy**, evaluated through Cedar bindings, Open Policy Agent or a small deterministic Go policy core that can run and verify offline.
+- **Established cryptography only:** Ed25519, SHA-256 hash chains and AES-256-GCM alignment with Rizzbase; X25519 or Argon2id only through reviewed libraries if required.
+- **PostgreSQL first** through a Go driver such as pgx, because transactions, savepoints, roles and `EXPLAIN` make simulation and rollback realistic.
 - **TypeScript MCP server** so agents can submit intent through a standard interface.
 - **React and Vite local approval UI** for reviewing exact actions before approval.
-- **Apache-2.0 licence.**
+- **Apache-2.0 licence** proposed for Escrow; Rizzbase itself is MIT, so licence alignment still needs a maintainer decision.
 
-If Rizzbase is already built in another language, matching that codebase may take precedence over this proposal. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Documentation
 
@@ -85,6 +85,7 @@ If Rizzbase is already built in another language, matching that codebase may tak
 - [docs/DANGER_BENCH.md](docs/DANGER_BENCH.md) — the public proof: ten fake-production tasks and pass criteria.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — build order, validation gates and what is deliberately excluded.
 - [docs/PHASE_1_PLAN.md](docs/PHASE_1_PLAN.md) — detailed implementation plan for schemas, canonical encoding, signing, offline verification and negative tests.
+- [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) — public Rizzbase codebase findings, Go stack alignment and integration boundary.
 - [SECURITY.md](SECURITY.md) — how to report vulnerabilities and the project’s security rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — branch, pull-request, documentation and testing expectations.
 

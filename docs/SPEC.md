@@ -16,11 +16,11 @@ Status: draft v0.1 for review, 23 December 2026. This is the open trust surface 
 Proposed v0.1 choices:
 
 - Canonical CBOR for signed records, with a JSON projection for inspection.
-- SHA-256 or BLAKE3 for record hashes; the algorithm identifier is stored explicitly.
+- SHA-256 for record hashes unless a decision record supersedes it; the algorithm identifier is stored explicitly.
 - Ed25519 signatures for approvals and receipts.
-- XChaCha20-Poly1305 for sealed record encryption through Rizzbase.
-- X25519 where sealed recipient packs are needed.
-- Argon2id for password-derived key material.
+- AES-256-GCM sealed record encryption through Rizzbase, aligning with the existing `.rizz` format.
+- X25519 where sealed recipient packs are needed, through a reviewed library.
+- Existing Rizzbase passphrase handling for Project access; any new password-derived key material needs a separate reviewed decision.
 - UTC timestamps in RFC 3339 format, plus a monotonic local sequence number. Timestamps alone must not establish ordering.
 
 Final algorithm choices require review against Rizzbase’s existing format. Implementations must use established libraries and published test vectors.

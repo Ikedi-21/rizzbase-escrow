@@ -71,9 +71,9 @@ A model may summarise risk for a human, but a model must not be the authority th
 
 ### 5. Policy engine
 
-Cedar is the proposed policy engine. Policy answers: may this principal perform this action on this resource under these conditions?
+The policy engine must embed in the Go core and verify offline. Cedar bindings, Open Policy Agent and a small deterministic Go policy core should be evaluated against that requirement. Policy answers: may this principal perform this action on this resource under these conditions?
 
-Rules are deny-by-default. A matching `forbid` overrides permits. Policy inputs include agent identity, target environment, action class, danger score, affected objects, approval state and expiry.
+Rules are deny-by-default. An explicit forbid overrides permits. Policy inputs include agent identity, target environment, action class, danger score, affected objects, approval state and expiry.
 
 Policy files are versioned, reviewed in pull requests and included by hash in every receipt.
 
@@ -154,16 +154,16 @@ The agent is untrusted. The approval UI and executor are trusted only when runni
 
 ## Proposed stack
 
-- Rust core and CLI; Tokio and Axum for the local daemon; Clap for CLI.
-- Cedar policy engine embedded through its Rust crate.
-- libsodium or RustCrypto for established primitives; no home-grown cryptography.
-- PostgreSQL through SQLx.
+- Go core, CLI and local daemon, matching the existing Rizzbase engine.
+- Policy engine embedded in Go and verifiable offline; Cedar bindings, Open Policy Agent and a deterministic Go policy core are candidates.
+- Established Go cryptography only; Ed25519 and SHA-256 where suitable, AES-256-GCM alignment with Rizzbase, no home-grown primitives.
+- PostgreSQL through a Go driver such as pgx.
 - TypeScript MCP server using the official SDK and strict schemas.
-- React and Vite local approval UI.
+- React and Vite local approval UI, matching Rizzbase Studio/web tooling.
 - Docker Compose disposable PostgreSQL for the danger bench.
 - GitHub Actions CI, signed releases and SBOM generation.
 
-Open decision: if Rizzbase already has a codebase in another language, the core should match it or expose a narrow, audited boundary rather than forcing a rewrite.
+See [RIZZBASE_INTEGRATION.md](RIZZBASE_INTEGRATION.md) for the public codebase findings behind this stack.
 
 ## Failure behaviour
 

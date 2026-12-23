@@ -21,10 +21,10 @@ Phase 1 therefore proves the parts that must not change casually:
 
 These decisions must be recorded before implementation starts:
 
-1. **Rizzbase language and stage.** Is Rizzbase an idea, a prototype, or a working encrypted file with scoped keys? What language is it built in?
-2. **Core language.** Use Rust as proposed, or match the existing Rizzbase codebase.
+1. **Rizzbase integration boundary.** Import the Go engine core directly, or use the existing installed-engine process-client pattern? Target stable V1 `.rizz` files or V2 paged preview first?
+2. **Core language.** Go, matching the existing Rizzbase engine and CLI. Record this as the first decision record.
 3. **Canonical encoding.** Confirm canonical CBOR for signed records, with JSON only as an inspection projection.
-4. **Hash algorithm.** Choose SHA-256 or BLAKE3 and record the algorithm identifier in every record.
+4. **Hash algorithm.** Use SHA-256 unless a measured reason requires another algorithm; record the algorithm identifier in every record.
 5. **Signature algorithm.** Confirm Ed25519 for approvals and receipts.
 6. **Key storage.** Confirm OS keychain for the MVP, with hardware-key approval later.
 7. **PostgreSQL-first scope.** Confirm PostgreSQL is the first and only MVP database adapter.
@@ -167,4 +167,4 @@ Phase 1 is complete only when:
 
 ## Next phase after the exit gate
 
-Phase 2 builds the danger-bench harness with disposable PostgreSQL databases and fake data. Phase 3 connects the verified record core to PostgreSQL simulation, Cedar policy, approval, scoped authority, execution and rollback.
+Phase 2 builds the danger-bench harness with disposable PostgreSQL databases and fake data. Phase 3 connects the verified Go record core to PostgreSQL simulation, policy, approval, scoped authority, execution and rollback.
