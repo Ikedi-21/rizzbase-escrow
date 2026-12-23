@@ -4,6 +4,20 @@ Status: reviewed 23 December 2026 from the public Rizzbase repository supplied b
 
 The repository currently redirects to `Rizzbase/Rizzbase`. This document records only public facts needed to align Rizzbase Escrow with the existing codebase. It does not grant access to, or change, the Rizzbase repository.
 
+## Collaboration model
+
+Ikedinachi is building Escrow for Rizzbase, and he and the Rizzbase founder have spoken and are working on it together. Escrow should therefore be designed as a companion project that can be reviewed, adopted or integrated by Rizzbase, not as an unrelated fork or competing database.
+
+That collaboration changes the engineering choices, not the product solution. The main solution remains: no agent gets broad production power; every risky action is simulated, judged, approved, executed once, receipted and reversible. Matching Rizzbase’s Go engine, SDK patterns, security posture and documentation style makes that solution easier to review, integrate and trust.
+
+Working principles:
+
+- Keep Escrow in its own repository until the founder and Ikedinachi agree on adoption or integration.
+- Prefer interfaces Rizzbase already supports before inventing new boundaries.
+- Record integration decisions for founder review instead of silently coupling Escrow to internal APIs.
+- Treat licence alignment, release ownership and security-reporting routes as joint decisions.
+- Do not change the Rizzbase repository without explicit maintainer direction.
+
 ## What Rizzbase is today
 
 Rizzbase is a working local encrypted document database, not only an idea.
