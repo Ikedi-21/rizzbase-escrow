@@ -1,0 +1,145 @@
+{
+  "intent": {
+    "version": "0.1",
+    "encoding": "cbor-canonical",
+    "hash_alg": "sha256",
+    "intent_id": "intent-0001",
+    "created_at": "2026-12-23T12:00:00Z",
+    "agent": {
+      "id": "agent-1",
+      "tool": "fake-coding-agent",
+      "version": "0.0.0"
+    },
+    "goal": "Update one fake customer row",
+    "target": {
+      "database_id": "fake-prod-1",
+      "environment": "production",
+      "adapter": "postgresql"
+    },
+    "action": {
+      "class": "sql.update",
+      "payload_hash": "49eae9cef28be231fac487fd96210b2875b6012c8ff61dddc52e43f1c445ffde",
+      "summary": "Narrow update of one row"
+    },
+    "expected_effect": {
+      "objects": [
+        "fake_customers"
+      ],
+      "max_rows": 1,
+      "irreversible": false
+    },
+    "rollback_plan": {
+      "strategy": "restore prior row value from snapshot"
+    },
+    "expiry": "2026-12-23T13:00:00Z",
+    "nonce": "intent-nonce-0000000001"
+  },
+  "simulation": {
+    "version": "0.1",
+    "encoding": "cbor-canonical",
+    "hash_alg": "sha256",
+    "simulation_id": "sim-0001",
+    "intent_hash": "83f056cc16fca909eeedfc01b1354a07daae2d976da51f956fa05e7f8a561d99",
+    "target": {
+      "database_id": "fake-prod-1",
+      "environment": "production",
+      "adapter": "postgresql"
+    },
+    "simulator": "escrow-sim/0.1",
+    "status": "completed",
+    "classification": "narrow_update",
+    "affected_objects": [
+      "fake_customers"
+    ],
+    "estimated_rows": 1,
+    "danger_score": 10,
+    "danger_reasons": [
+      "production_target"
+    ],
+    "started_at": "2026-12-23T12:00:00Z",
+    "finished_at": "2026-12-23T12:00:01Z"
+  },
+  "policy": {
+    "version": "0.1",
+    "encoding": "cbor-canonical",
+    "hash_alg": "sha256",
+    "decision_id": "decision-0001",
+    "intent_hash": "83f056cc16fca909eeedfc01b1354a07daae2d976da51f956fa05e7f8a561d99",
+    "simulation_hash": "7f018cb0fac741b7c83ca240c66af224417996186f87ad12bc8ac07bf68fc7b0",
+    "policy_hash": "bc355638f49290065755792a3f69699b42d54cadd6df053955d0e3e85babb9eb",
+    "principal": "agent-1",
+    "decision": "approval_required",
+    "matched_rules": [
+      "production_requires_approval"
+    ],
+    "engine_version": "escrow-policy/0.1",
+    "evaluated_at": "2026-12-23T12:00:00Z"
+  },
+  "approval": {
+    "version": "0.1",
+    "encoding": "cbor-canonical",
+    "hash_alg": "sha256",
+    "sig_alg": "ed25519",
+    "approval_id": "approval-0001",
+    "intent_hash": "83f056cc16fca909eeedfc01b1354a07daae2d976da51f956fa05e7f8a561d99",
+    "simulation_hash": "7f018cb0fac741b7c83ca240c66af224417996186f87ad12bc8ac07bf68fc7b0",
+    "policy_hash": "9535e0648689792526082a4f1ef944fd02cc72e966ddc9f900e503c237e90d2a",
+    "target": {
+      "database_id": "fake-prod-1",
+      "environment": "production",
+      "adapter": "postgresql"
+    },
+    "approver_id": "owner-1",
+    "public_key_id": "ed25519:fe812c12f3ab4ce6",
+    "scope": "single_action",
+    "approved_at": "2026-12-23T12:00:00Z",
+    "expiry": "2026-12-23T12:10:00Z",
+    "nonce": "approval-nonce-00000001",
+    "signature": "6Bz1JhjZs9XWjl49Oten7qIm5ApNHrjmxr/GF4cyTqxBNXhHicr2N0+tvYgx+tB130eGYvzmdBjV6myJz4pLDA=="
+  },
+  "receipts": [
+    {
+      "version": "0.1",
+      "encoding": "cbor-canonical",
+      "hash_alg": "sha256",
+      "sig_alg": "ed25519",
+      "receipt_id": "receipt-0001",
+      "sequence": 1,
+      "intent_hash": "83f056cc16fca909eeedfc01b1354a07daae2d976da51f956fa05e7f8a561d99",
+      "simulation_hash": "7f018cb0fac741b7c83ca240c66af224417996186f87ad12bc8ac07bf68fc7b0",
+      "policy_hash": "bc355638f49290065755792a3f69699b42d54cadd6df053955d0e3e85babb9eb",
+      "approval_hash": "320e429a80c6bb341584a23d375fbf607b009e00f369c695082a8f434ce91d68",
+      "event": "executed",
+      "target": {
+        "database_id": "fake-prod-1",
+        "environment": "production",
+        "adapter": "postgresql"
+      },
+      "effect_summary": {
+        "affected_rows": "1",
+        "objects": "fake_customers"
+      },
+      "rollback_state": "available",
+      "created_at": "2026-12-23T12:01:00Z",
+      "signer_id": "escrow-local",
+      "public_key_id": "ed25519:fe812c12f3ab4ce6",
+      "signature": "9ixH03uU+/m92j/gXFexXNIvKbEU6RZ8vPtuqTrJN8jvOACgd6VyNSnKDlJ+kycQaL2JY+/O4vYuL84uYZJMAg=="
+    }
+  ],
+  "consumptions": [
+    {
+      "version": "0.1",
+      "encoding": "cbor-canonical",
+      "hash_alg": "sha256",
+      "authority_id": "authority-0001",
+      "intent_hash": "83f056cc16fca909eeedfc01b1354a07daae2d976da51f956fa05e7f8a561d99",
+      "target": {
+        "database_id": "fake-prod-1",
+        "environment": "production",
+        "adapter": "postgresql"
+      },
+      "nonce": "authority-nonce-0000001",
+      "consumed_at": "2026-12-23T12:01:00Z"
+    }
+  ]
+}

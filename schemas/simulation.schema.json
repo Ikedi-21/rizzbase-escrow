@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ikedi-21/rizzbase-escrow/schemas/simulation.schema.json",
+  "title": "simulation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "encoding",
+    "hash_alg",
+    "simulation_id",
+    "intent_hash",
+    "target",
+    "simulator",
+    "status",
+    "classification",
+    "estimated_rows",
+    "danger_score",
+    "started_at",
+    "finished_at"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "encoding": {
+      "const": "cbor-canonical"
+    },
+    "hash_alg": {
+      "const": "sha256"
+    },
+    "simulation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "database_id",
+        "environment",
+        "adapter"
+      ],
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "simulator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "timed_out",
+        "inconclusive"
+      ]
+    },
+    "classification": {
+      "type": "string",
+      "minLength": 1
+    },
+    "affected_objects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "estimated_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "danger_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "danger_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

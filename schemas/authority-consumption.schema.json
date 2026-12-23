@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Ikedi-21/rizzbase-escrow/schemas/authority-consumption.schema.json",
+  "title": "authority-consumption",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "encoding",
+    "hash_alg",
+    "authority_id",
+    "intent_hash",
+    "target",
+    "nonce",
+    "consumed_at"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "encoding": {
+      "const": "cbor-canonical"
+    },
+    "hash_alg": {
+      "const": "sha256"
+    },
+    "authority_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intent_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "database_id",
+        "environment",
+        "adapter"
+      ],
+      "properties": {
+        "database_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "staging",
+            "production"
+          ]
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 22
+    },
+    "consumed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

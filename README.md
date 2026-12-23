@@ -8,7 +8,7 @@ Rizzbase Escrow prevents an AI agent from making an irreversible or privacy-brea
 
 ## Status
 
-Early design and foundation stage. This repository currently contains the product definition, architecture, threat model, draft intent/receipt specification, danger-bench plan and roadmap. It does **not** yet provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
+Phase 1 record core. This repository contains the product definition, architecture, threat model, draft intent/receipt specification, danger-bench plan, roadmap, decision records, JSON schemas and a Go package for canonical CBOR encoding, SHA-256 hashing, Ed25519 approval/receipt signing and offline bundle verification, with negative tests. It does **not** yet execute database actions or provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
 
 ## The problem
 
@@ -86,6 +86,8 @@ See [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) and [docs/ARCHI
 - [docs/ROADMAP.md](docs/ROADMAP.md) — build order, validation gates and what is deliberately excluded.
 - [docs/PHASE_1_PLAN.md](docs/PHASE_1_PLAN.md) — detailed implementation plan for schemas, canonical encoding, signing, offline verification and negative tests.
 - [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) — public Rizzbase codebase findings, Go stack alignment and integration boundary.
+- [docs/decisions/](docs/decisions/README.md) — decision records for core language, encoding, cryptography, PostgreSQL-first scope and the proposed Rizzbase integration boundary.
+- [schemas/](schemas/intent.schema.json) — machine-readable JSON schemas for intent, simulation, policy-decision, approval, authority-consumption and receipt records.
 - [SECURITY.md](SECURITY.md) — how to report vulnerabilities and the project’s security rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — branch, pull-request, documentation and testing expectations.
 
@@ -94,6 +96,24 @@ See [docs/RIZZBASE_INTEGRATION.md](docs/RIZZBASE_INTEGRATION.md) and [docs/ARCHI
 The first milestone is not a dashboard or a hosted service. It is a public danger bench with ten fake-production tasks, run with and without Escrow, publishing prevented damage, false blocks, approval time and rollback success.
 
 If Escrow cannot prevent the destructive cases while letting a safe narrow update pass cleanly, that must be fixed before building anything else.
+
+## Development
+
+Requires Go 1.26, matching the Rizzbase engine line.
+
+```bash
+gofmt -l .
+go vet ./...
+go test ./...
+```
+
+The offline verifier checks a JSON bundle projection by re-canonicalising every record to CBOR before hash and signature verification:
+
+```bash
+go run ./cmd/escrow-verify -bundle bundle.json \
+  -approver-key <base64-ed25519-public-key> \
+  -receipt-key <base64-ed25519-public-key>
+```
 
 ## Contributing
 

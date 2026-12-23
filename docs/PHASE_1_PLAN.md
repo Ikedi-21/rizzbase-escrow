@@ -1,6 +1,6 @@
 # Phase 1 implementation plan
 
-Status: draft for review, 23 December 2026.
+Status: in progress, 23 December 2026. Decision records 0001–0004 are accepted for Phase 1 and 0005 (Rizzbase integration boundary) is proposed for founder agreement. The Go record core, JSON schemas, offline verifier CLI and negative-test suite are implemented on the Phase 1 branch; golden vectors and founder review remain part of the exit gate.
 
 Phase 1 turns the draft specification into a testable trust surface before any database execution is built. The goal is simple: a third party can create sample intent, simulation, policy-decision, approval and receipt records, verify them offline, and prove that tampering, replay, expiry and wrong-environment approval are rejected.
 
