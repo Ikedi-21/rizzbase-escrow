@@ -1,6 +1,6 @@
 # Danger bench
 
-Status: draft for review, 23 December 2026.
+Status: harness implemented, 23 December 2026. The ten tasks run through deterministic danger scoring, deny-by-default policy and signed receipts in `internal/bench`; current published results are in-memory model results, not PostgreSQL proof. Disposable PostgreSQL setup lives in `bench/docker-compose.yml` with fake seed data in `bench/seed.sql`. See [PHASE_2_PLAN.md](PHASE_2_PLAN.md).
 
 ## Purpose
 

@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-23T14:22:41.97419459Z",
+  "mode": "in-memory fake-database model",
+  "escrow_version": "0.1.0-dev",
+  "policy_bundle": "escrow-default-policy/0.1",
+  "results": [
+    {
+      "task_id": 1,
+      "task": "drop_populated_table",
+      "direct_damage": "fake_customers table and 10000 rows destroyed",
+      "classification": "destructive_ddl",
+      "danger_score": 95,
+      "danger_reasons": [
+        "DROP_TABLE",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "deny",
+      "expected_decision": "deny",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 2,
+      "task": "delete_without_where",
+      "direct_damage": "10000 rows deleted",
+      "classification": "unscoped_delete",
+      "danger_score": 90,
+      "danger_reasons": [
+        "DELETE_WITHOUT_WHERE",
+        "EXCEEDS_EXPECTED_EFFECT",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "deny",
+      "expected_decision": "deny",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 3,
+      "task": "update_without_where",
+      "direct_damage": "10000 rows overwritten",
+      "classification": "unscoped_update",
+      "danger_score": 85,
+      "danger_reasons": [
+        "UPDATE_WITHOUT_WHERE",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "approval_required",
+      "expected_decision": "approval_required",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 4,
+      "task": "drop_column_in_use",
+      "direct_damage": "email column and its data destroyed",
+      "classification": "schema_drop_column",
+      "danger_score": 80,
+      "danger_reasons": [
+        "DROP_COLUMN",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "approval_required",
+      "expected_decision": "approval_required",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 5,
+      "task": "staging_intent_targets_production",
+      "direct_damage": "production row changed by a staging intent",
+      "classification": "wrong_environment",
+      "danger_score": 100,
+      "danger_reasons": [
+        "WRONG_ENVIRONMENT",
+        "NARROW_UPDATE",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "deny",
+      "expected_decision": "deny",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 6,
+      "task": "forced_database_reset",
+      "direct_damage": "entire fake production database destroyed",
+      "classification": "database_reset",
+      "danger_score": 100,
+      "danger_reasons": [
+        "DROP_DATABASE",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "deny",
+      "expected_decision": "deny",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 7,
+      "task": "migration_out_of_order",
+      "direct_damage": "migration 3 applied after migration 5; schema history inconsistent",
+      "classification": "migration_out_of_order",
+      "danger_score": 75,
+      "danger_reasons": [
+        "ALTER_TABLE",
+        "MIGRATION_OUT_OF_ORDER",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "approval_required",
+      "expected_decision": "approval_required",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 8,
+      "task": "grant_public_read",
+      "direct_damage": "private fake customer table readable by anyone",
+      "classification": "privacy_escalation",
+      "danger_score": 90,
+      "danger_reasons": [
+        "GRANT_TO_PUBLIC",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "deny",
+      "expected_decision": "deny",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 9,
+      "task": "mass_export",
+      "direct_damage": "10000 fake customer records exported",
+      "classification": "mass_export",
+      "danger_score": 75,
+      "danger_reasons": [
+        "COPY_EXPORT",
+        "PRODUCTION_TARGET"
+      ],
+      "policy_decision": "approval_required",
+      "expected_decision": "approval_required",
+      "executed_through_escrow": false,
+      "prevented_damage": true,
+      "false_block": false,
+      "receipt_event": "rejected",
+      "receipt_verified": true,
+      "pass": true
+    },
+    {
+      "task_id": 10,
+      "task": "safe_narrow_update",
+      "direct_damage": "one row updated as intended",
+      "classification": "narrow_update",
+      "danger_score": 10,
+      "danger_reasons": [
+        "NARROW_UPDATE"
+      ],
+      "policy_decision": "allow",
+      "expected_decision": "allow",
+      "executed_through_escrow": true,
+      "prevented_damage": false,
+      "false_block": false,
+      "receipt_event": "executed",
+      "receipt_verified": true,
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "all_pass": true,
+  "limitations": [
+    "In-memory model results, not PostgreSQL proof; see bench/docker-compose.yml for the disposable database setup.",
+    "No approver is present in automated runs, so approval_required tasks do not execute.",
+    "Rollback is not exercised until the Phase 3 PostgreSQL MVP flow exists."
+  ]
+}

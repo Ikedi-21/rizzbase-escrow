@@ -1,0 +1,19 @@
+# Disposable PostgreSQL for danger-bench runs. Fake data only.
+# Usage: docker compose -f bench/docker-compose.yml up -d
+# Then set ESCROW_TEST_PG_DSN=postgres://escrow:escrow@localhost:55432/fake_production
+services:
+  fake-production:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: escrow
+      POSTGRES_PASSWORD: escrow
+      POSTGRES_DB: fake_production
+    ports:
+      - "55432:5432"
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U escrow -d fake_production"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
