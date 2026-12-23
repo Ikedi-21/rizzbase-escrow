@@ -43,6 +43,8 @@ Exit gate: destructive tasks do not execute silently and the safe narrow update 
 
 ## Phase 3 — PostgreSQL MVP gate
 
+Detailed plan: [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
+
 Goal: one complete protected flow.
 
 `intent → simulation → danger score → approval when needed → scoped key → execution → signed receipt → rollback`

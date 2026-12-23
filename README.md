@@ -8,7 +8,7 @@ Rizzbase Escrow prevents an AI agent from making an irreversible or privacy-brea
 
 ## Status
 
-Phase 2 danger bench. This repository contains the product definition, architecture, threat model, draft intent/receipt specification, roadmap, decision records, JSON schemas, a Go record core (canonical CBOR, SHA-256, Ed25519, offline verification) and a danger bench: deterministic SQL danger scoring, deny-by-default policy and the ten fake-production tasks run through the gate with signed receipts. Current bench results are in-memory model results, not PostgreSQL proof. Escrow does **not** yet execute database actions or provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
+Phase 3 PostgreSQL MVP gate. This repository contains the product definition, architecture, threat model, draft intent/receipt specification, roadmap, decision records, JSON schemas, a Go record core (canonical CBOR, SHA-256, Ed25519, offline verification), deterministic danger scoring with deny-by-default policy, the ten-task danger bench, and a PostgreSQL gate implementing intent → simulation → danger score → policy → exact-action approval → single-use scoped authority → bounded execution → signed receipt → rollback. Keys are ephemeral in the MVP CLI and bench results are model results until the bench passes against disposable PostgreSQL through the gate. Escrow does **not** yet provide production protection. Do not rely on it to guard a real database until a tested release is published and independently reviewed.
 
 ## The problem
 
@@ -127,6 +127,15 @@ Disposable PostgreSQL for real-database bench runs:
 ```bash
 docker compose -f bench/docker-compose.yml up -d
 ESCROW_TEST_PG_DSN=postgres://escrow:escrow@localhost:55432/fake_production go test ./...
+```
+
+Submit one action through the PostgreSQL gate (fake data only until key custody lands):
+
+```bash
+ESCROW_PG_DSN=postgres://escrow:escrow@localhost:55432/fake_production \
+  go run ./cmd/escrow \
+  -sql "UPDATE fake_customers SET status = 'active' WHERE id = 1" \
+  -goal "activate one fake customer" -max-rows 1
 ```
 
 ## Contributing
