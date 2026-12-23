@@ -17,6 +17,8 @@ Exit gate: maintainer merges the foundation pull request or records requested ch
 
 ## Phase 1 — Specification and verifier
 
+Detailed plan: [PHASE_1_PLAN.md](PHASE_1_PLAN.md).
+
 Goal: make the trust surface concrete and testable.
 
 - Finalise canonical intent, simulation, policy-decision, approval and receipt records.

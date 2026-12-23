@@ -84,6 +84,7 @@ If Rizzbase is already built in another language, matching that codebase may tak
 - [docs/SPEC.md](docs/SPEC.md) — draft intent-record and signed-receipt formats.
 - [docs/DANGER_BENCH.md](docs/DANGER_BENCH.md) — the public proof: ten fake-production tasks and pass criteria.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — build order, validation gates and what is deliberately excluded.
+- [docs/PHASE_1_PLAN.md](docs/PHASE_1_PLAN.md) — detailed implementation plan for schemas, canonical encoding, signing, offline verification and negative tests.
 - [SECURITY.md](SECURITY.md) — how to report vulnerabilities and the project’s security rules.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — branch, pull-request, documentation and testing expectations.
 
