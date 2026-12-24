@@ -61,6 +61,8 @@ Exit gate: danger bench passes through the real MVP flow, not a scripted shortcu
 
 ## Phase 4 — Developer validation
 
+Plan, outreach and demo script: [VALIDATION.md](VALIDATION.md). Pilot quickstart: [QUICKSTART.md](QUICKSTART.md).
+
 Goal: learn whether teams will trust and pay for the gate.
 
 - Recruit developer teams using coding agents with PostgreSQL.
